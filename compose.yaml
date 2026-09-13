@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      TASKS_EAGER: "0"
+      CELERY_BROKER_URL: redis://redis:6379/0
+    volumes: ["evidence:/data"]
+    depends_on: [redis]
+  worker:
+    build: .
+    command: celery -A evidence_api.tasks:celery worker --loglevel=info --concurrency=1
+    environment:
+      TASKS_EAGER: "0"
+      CELERY_BROKER_URL: redis://redis:6379/0
+    volumes: ["evidence:/data"]
+    depends_on: [redis]
+  redis:
+    image: redis:7-alpine
+volumes:
+  evidence:
+
