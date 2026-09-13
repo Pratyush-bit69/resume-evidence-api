@@ -11,4 +11,6 @@ The suite exercises real FastAPI TestClient requests, a temporary SQLite databas
 
 Two dependency deprecation warnings were emitted (Starlette HTTPX integration and an AnyIO alias). They did not fail the tests.
 
-Docker builds, Redis-backed distributed workers, and the GitHub Actions runner have not yet been executed. Their configuration is included for reproducibility; no deployment or production-performance claim is made.
+GitHub Actions also completed successfully for the published initial commit using Python 3.12: https://github.com/Pratyush-bit69/resume-evidence-api/actions/runs/34773988557
+
+Docker builds and Redis-backed distributed workers have not yet been executed. Their configuration is included for reproducibility; no deployment or production-performance claim is made.
