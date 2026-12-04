@@ -3,6 +3,10 @@ from evidence_api.matching import match, skills_in
 def test_language_boundaries():
     assert skills_in("JavaScript C# C++ .NET") == {"javascript", "c#", "c++", ".net"}
 
+def test_aspnet_matches_dotnet():
+    assert skills_in("Built REST APIs with ASP.NET Core and C#") == {".net", "c#"}
+    assert ".net" not in skills_in("Configured a .network interface")
+
 def test_aliases():
     assert skills_in("SKLEARN, postgres, React.js, k8s") == {"scikit-learn", "postgresql", "react", "kubernetes"}
 

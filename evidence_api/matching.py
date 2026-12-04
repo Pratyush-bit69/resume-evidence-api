@@ -17,9 +17,13 @@ CATALOG = {
     ".net": [".net", "dotnet"], "java": ["java"], "c++": ["c++"],
 }
 
+def _alias_pattern(alias: str) -> str:
+    prefix = r"(?<!\.)" if alias.startswith(".") else r"(?<![\w+#.])"
+    return prefix + re.escape(alias) + r"(?![\w+#])"
+
 def skills_in(text: str) -> set[str]:
     return {skill for skill, aliases in CATALOG.items() if any(
-        re.search(r"(?<![\w+#.])" + re.escape(alias) + r"(?![\w+#])", text, re.I)
+        re.search(_alias_pattern(alias), text, re.I)
         for alias in aliases)}
 
 def match(job_description: str, evidence: list[dict]) -> dict:

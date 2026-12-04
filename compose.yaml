@@ -6,7 +6,9 @@ services:
       TASKS_EAGER: "0"
       CELERY_BROKER_URL: redis://redis:6379/0
     volumes: ["evidence:/data"]
-    depends_on: [redis]
+    depends_on:
+      redis:
+        condition: service_healthy
   worker:
     build: .
     command: celery -A evidence_api.tasks:celery worker --loglevel=info --concurrency=1
@@ -14,9 +16,16 @@ services:
       TASKS_EAGER: "0"
       CELERY_BROKER_URL: redis://redis:6379/0
     volumes: ["evidence:/data"]
-    depends_on: [redis]
+    depends_on:
+      redis:
+        condition: service_healthy
   redis:
     image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
 volumes:
   evidence:
 

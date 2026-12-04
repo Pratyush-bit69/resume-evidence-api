@@ -44,5 +44,37 @@ def test_dispatch_failure(client,monkeypatch):
     response=client.post("/matches",json={"job_description":"Python"})
     assert response.status_code == 503
     run_id=response.json()["detail"]["run_id"]
-    assert client.get(f"/matches/{run_id}").json()["status"] == "failed"
+    run = client.get(f"/matches/{run_id}").json()
+    assert run["status"] == "failed"
+    assert run["result"]["error"] == "Task dispatch or execution failed."
+
+def test_eager_worker_failure_preserves_worker_error(client, monkeypatch):
+    import evidence_api.tasks as tasks_mod
+    def boom(*args): raise RuntimeError("worker crash")
+    monkeypatch.setattr(tasks_mod, "match", boom)
+    response = client.post("/matches", json={"job_description": "Python"})
+    assert response.status_code == 503
+    run_id = response.json()["detail"]["run_id"]
+    run = client.get(f"/matches/{run_id}").json()
+    assert run["status"] == "failed"
+    assert run["result"]["error"] == "Analysis failed; inspect worker logs."
+
+def test_delete_evidence(client):
+    created = client.post("/evidence", json={"source": "demo/api.py", "text": "Python FastAPI"}).json()
+    item_id = created["id"]
+    assert client.delete(f"/evidence/{item_id}").status_code == 204
+    assert client.get("/evidence").json() == []
+    assert client.delete(f"/evidence/{item_id}").status_code == 404
+
+def test_update_run_stores_sql_null_for_none(client, tmp_path):
+    import sqlite3
+    from evidence_api.store import new_run, update_run
+    run_id = new_run()
+    update_run(run_id, "running")
+    con = sqlite3.connect(str(tmp_path / "test.sqlite3"))
+    try:
+        raw_result = con.execute("SELECT result FROM runs WHERE id=?", (run_id,)).fetchone()[0]
+    finally:
+        con.close()
+    assert raw_result is None
 
