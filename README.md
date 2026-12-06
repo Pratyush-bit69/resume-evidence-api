@@ -6,7 +6,7 @@
 
 **FastAPI • Pydantic v2 • SQLite (WAL Mode) • Celery + Redis Workers • Boundary-Aware Skill Aliasing • Docker Compose • Pytest CI**
 
-[![Tests CI](https://github.com/Pratyush-bit69/resume-evidence-api/actions/workflows/tests.yml/badge.svg)](https://github.com/Pratyush-bit69/resume-evidence-api/actions/workflows/tests.yml)
+[![Tests CI](https://github.com/pratyush-n/resume-evidence-api/actions/workflows/tests.yml/badge.svg)](https://github.com/pratyush-n/resume-evidence-api/actions/workflows/tests.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-OpenAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![SQLite WAL](https://img.shields.io/badge/SQLite-WAL_Mode-003B57?style=flat-square&logo=sqlite&logoColor=white)
@@ -75,7 +75,7 @@ Interactive Swagger UI is served automatically at `http://127.0.0.1:8000/docs`.
 ### 1. Clone, Install & Run Tests
 
 ```bash
-git clone https://github.com/Pratyush-bit69/resume-evidence-api.git
+git clone https://github.com/pratyush-n/resume-evidence-api.git
 cd resume-evidence-api
 
 python3 -m venv .venv
